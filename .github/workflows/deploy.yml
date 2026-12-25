@@ -12,13 +12,14 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      # Pinned by commit (this organisation requires it; @v7 and @v1 work in yours).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Stamp the commit into the app so the check below can prove THIS commit is live.
       - run: echo "${{ github.sha }}" > BUILD
 
       - id: zinn
-        uses: Zinn-Digital/deploy-action@v1
+        uses: Zinn-Digital/deploy-action@1cfb0b7b5e6695b03c1b7a1fa72ae1780c5728c2 # v1.0.0
         with:
           token: ${{ secrets.ZINN_DEPLOY_TOKEN }}
           app: zinnector-audit-test
