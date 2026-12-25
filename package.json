@@ -1,0 +1,14 @@
+{
+  "name": "deploy-action-example",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A test app deployed by the Deploy to Zinn Digital GitHub Action",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT"
+}
