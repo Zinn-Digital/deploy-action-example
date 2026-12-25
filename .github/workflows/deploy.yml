@@ -29,6 +29,12 @@ jobs:
           URL: ${{ steps.zinn.outputs.url }}
         run: |
           echo "app ${{ steps.zinn.outputs.app-id }} release ${{ steps.zinn.outputs.release }} is ${{ steps.zinn.outputs.status }} at $URL"
-          live=$(curl -fsS --retry 5 --retry-delay 5 --retry-all-errors "$URL/build.json")
-          echo "$live"
-          test "$(echo "$live" | jq -r .build)" = "${{ github.sha }}"
+          # The new release is running; give the edge up to 3 minutes to route to it.
+          for i in $(seq 1 36); do
+            live=$(curl -fsS --retry 3 --retry-all-errors "$URL/build.json" | jq -r .build || true)
+            echo "try $i: live build $live"
+            [ "$live" = "${{ github.sha }}" ] && exit 0
+            sleep 5
+          done
+          echo "::error::the live app does not serve ${{ github.sha }}"
+          exit 1
